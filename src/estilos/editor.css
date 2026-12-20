@@ -1,0 +1,74 @@
+/* Editor de proyectos */
+.editor{display:grid;gap:0;padding-bottom:88px}
+.seccion{display:grid;gap:20px;padding-block:32px;border-top:1px solid var(--linea)}
+.seccion__titulo h2{font-size:18px;font-weight:600;line-height:1.35}
+.seccion__titulo p{margin-top:6px;color:var(--ink-muted-light);font-size:14px}
+.seccion__campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:20px 16px;align-content:start;min-width:0}
+.ancho{grid-column:1/-1}
+.opciones{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:2px 16px}
+.opciones-linea{display:flex;flex-wrap:wrap;gap:4px 24px}
+.grupo{display:grid;gap:8px}
+.grupo > legend{margin-bottom:6px;font-size:14px;font-weight:500}
+
+/* Interno: fondo oscuro, porque nada de esto llega al sitio. */
+.interno{margin-top:24px;padding:32px 24px;border-top:0;background:var(--carbon);color:var(--ivory)}
+.interno .seccion__titulo p,.interno .campo__ayuda,.interno .sufijo > span{color:var(--ink-muted-dark)}
+.interno .campo__control{border-color:rgba(246,244,241,.45);background-color:var(--carbon-raised);color:var(--ivory);color-scheme:dark}
+.interno .campo__control:hover{border-color:var(--ivory)}
+.interno .campo__control[aria-invalid="true"]{border-color:#E9A79C;box-shadow:inset 0 0 0 1px #E9A79C}
+.interno .campo__error{color:#E9A79C}
+.interno .btn{border-color:rgba(246,244,241,.5);background:transparent;color:var(--ivory)}
+.interno .btn:hover{border-color:var(--ivory)}
+.interno .btn-texto--peligro{color:#E9A79C}
+
+/* Tipologías */
+.tipologias{display:grid;gap:16px}
+.tipologia{display:grid;gap:16px;padding:20px;background:var(--white)}
+.tipologia__cabecera{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px}
+.tipologia__cabecera h3{font-size:16px;font-weight:600}
+.tipologia__campos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:16px 12px}
+.tipologia__plano{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;font-size:14px}
+
+/* Fotos y documentos */
+.fotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:16px}
+.foto-item{display:grid;gap:6px;align-content:start}
+.foto-item__marco{position:relative;aspect-ratio:4/3;background:#D9D3CB;overflow:hidden}
+.foto-item__marco img{object-fit:cover}
+.foto-item__portada{position:absolute;top:0;left:0;z-index:1;padding:5px 10px;background:var(--bronze);font-size:13px;font-weight:600}
+.foto-item__acciones{display:flex;flex-wrap:wrap;align-items:center;gap:0 12px;font-size:14px}
+.mover{min-width:36px;min-height:36px;padding:0;border:1px solid var(--linea);border-radius:var(--radius-sm);background:var(--white);cursor:pointer}
+.mover:disabled{opacity:.35;cursor:not-allowed}
+.subir{position:relative;justify-self:start}
+.subir input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0}
+.subir input:disabled{cursor:progress}
+.subir:focus-within{outline:2px solid var(--bronze-ink);outline-offset:2px}
+.interno .subir:focus-within{outline-color:var(--bronze)}
+.documentos li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px;padding-block:8px;border-bottom:1px solid rgba(246,244,241,.16)}
+.documentos small{color:var(--ink-muted-dark)}
+.documentos .btn-texto{text-align:left;overflow-wrap:anywhere}
+
+/* Barra de guardado: siempre visible mientras se edita. */
+.guardado{
+  position:fixed;
+  inset:auto 0 0;
+  z-index:5;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px 20px;
+  padding:12px 20px;
+  border-top:1px solid var(--linea);
+  background:var(--white);
+}
+.guardado__mensaje{font-size:14px;font-weight:500}
+.guardado__mensaje--error{color:var(--error)}
+.guardado__mensaje--ok{color:var(--ok)}
+
+@media (min-width:760px){
+  .interno{padding:36px 32px}
+}
+@media (min-width:1000px){
+  .seccion{grid-template-columns:200px minmax(0,1fr);column-gap:40px}
+  .guardado{left:var(--menu-ancho);padding-inline:40px}
+}
