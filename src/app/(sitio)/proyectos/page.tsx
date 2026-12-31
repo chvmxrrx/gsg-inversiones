@@ -7,6 +7,7 @@ import { ProveedorRenta } from '@/componentes/sitio/renta';
 import { TarjetaProyecto } from '@/componentes/sitio/tarjeta-proyecto';
 import { leerOpciones, leerProyectos } from '@/lib/publico';
 import type { Busqueda } from '@/lib/tipos';
+import { entorno } from '@/lib/entorno';
 
 const consultaDe = (filtros: Partial<FiltrosPublicos>): URLSearchParams => {
   const consulta = new URLSearchParams();
@@ -29,6 +30,7 @@ export async function generateMetadata({ searchParams }: { searchParams: Busqued
 
 export default async function PaginaProyectos({ searchParams }: { searchParams: Busqueda }) {
   const filtros = esquemaFiltrosPublicos.parse(await searchParams);
+  const apiConfigurada = entorno.apiConfigurada;
   const [{ datos, total, pagina, paginas }, opciones] = await Promise.all([leerProyectos(consultaDe(filtros)), leerOpciones()]);
   const irA = (destino: number) => `/proyectos?${consultaDe({ ...filtros, pagina: destino })}`;
   const hayFiltros = consultaDe({ ...filtros, pagina: 1, orden: 'destacados' }).size > 0;
@@ -43,22 +45,28 @@ export default async function PaginaProyectos({ searchParams }: { searchParams: 
       </section>
       <section className="seccion seccion--clara seccion--listado" aria-label="Resultados">
         <div className="container">
-          <Filtros key={consultaDe(filtros).toString()} filtros={filtros} opciones={opciones} />
-          <p className="listado__total" role="status">
-            {total === 0 ? 'Ningún proyecto calza con estos filtros.' : `${formatoNumero(total)} ${total === 1 ? 'proyecto' : 'proyectos'}`}
-            {hayFiltros && <Link className="enlace enlace--oscuro" href="/proyectos">Quitar filtros</Link>}
-          </p>
-          <ul className="tarjetas" role="list">
-            {datos.map((proyecto, indice) => (
-              <li key={proyecto.slug}><TarjetaProyecto proyecto={proyecto} prioridad={indice < 3} /></li>
-            ))}
-          </ul>
-          {paginas > 1 && (
-            <nav className="paginacion" aria-label="Páginas de resultados">
-              {pagina > 1 && <Link className="enlace enlace--oscuro" href={irA(pagina - 1)} rel="prev">Anterior</Link>}
-              <span>Página {pagina} de {paginas}</span>
-              {pagina < paginas && <Link className="enlace enlace--oscuro" href={irA(pagina + 1)} rel="next">Siguiente</Link>}
-            </nav>
+          {apiConfigurada ? (
+            <>
+              <Filtros key={consultaDe(filtros).toString()} filtros={filtros} opciones={opciones} />
+              <p className="listado__total" role="status">
+                {total === 0 ? 'Ningún proyecto calza con estos filtros.' : `${formatoNumero(total)} ${total === 1 ? 'proyecto' : 'proyectos'}`}
+                {hayFiltros && <Link className="enlace enlace--oscuro" href="/proyectos">Quitar filtros</Link>}
+              </p>
+              <ul className="tarjetas" role="list">
+                {datos.map((proyecto, indice) => (
+                  <li key={proyecto.slug}><TarjetaProyecto proyecto={proyecto} prioridad={indice < 3} /></li>
+                ))}
+              </ul>
+              {paginas > 1 && (
+                <nav className="paginacion" aria-label="Páginas de resultados">
+                  {pagina > 1 && <Link className="enlace enlace--oscuro" href={irA(pagina - 1)} rel="prev">Anterior</Link>}
+                  <span>Página {pagina} de {paginas}</span>
+                  {pagina < paginas && <Link className="enlace enlace--oscuro" href={irA(pagina + 1)} rel="next">Siguiente</Link>}
+                </nav>
+              )}
+            </>
+          ) : (
+            <p className="listado__total" role="status">El catálogo estará disponible cuando conectemos el backend.</p>
           )}
         </div>
       </section>

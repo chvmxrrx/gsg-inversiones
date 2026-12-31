@@ -5,7 +5,7 @@
 | Comando | Qué hace |
 |---|---|
 | `npm run dev` | Levanta el sitio y el backoffice, y los recarga al cambiar el código |
-| `npm run build` y `npm start` | Compilan y ejecutan la versión de producción. Compilar necesita la API encendida |
+| `npm run build` y `npm start` | Compilan y ejecutan producción; sin API activa el modo de vista previa |
 | `npm run lint` y `npm run typecheck` | Revisan el código y los tipos |
 | `npm run test:e2e` | Pruebas con navegador. Usa Edge y levanta el backend si está apagado |
 | `npm run contrato:revisar` | Avisa si el contrato cambió en el backend |
@@ -26,6 +26,7 @@ Si el backend no está en `../gsg-backend`, indica su carpeta en la variable `BA
 | `WHATSAPP_NUMERO` | Número de contacto, solo dígitos. Vacío, WhatsApp pide elegir el destinatario |
 
 Todas son del servidor: ninguna llega al navegador. Después de cambiar una, reinicia `npm run dev`.
+`API_URL` y `WEB_CLAVE` se configuran juntas. Si ambas quedan vacías, se puede compilar una vista previa sin catálogo, formulario ni backoffice; WhatsApp sigue disponible.
 
 ## Cómo funciona
 

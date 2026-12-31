@@ -2,6 +2,7 @@
 
 import { erroresPorCampo, esquemaFormularioContacto, formatoCLP, leerMonto } from '@/contrato';
 import { llamar } from './api';
+import { entorno } from './entorno';
 import { enlaceWhatsApp } from './whatsapp';
 import { intentar } from './resultado';
 
@@ -14,6 +15,10 @@ export type EstadoContacto =
 export async function enviarContacto(_anterior: EstadoContacto, formulario: FormData): Promise<EstadoContacto> {
   const texto = (campo: string) => String(formulario.get(campo) ?? '').trim();
   const valores = { nombre: texto('nombre'), telefono: texto('telefono'), renta: texto('renta'), comuna: texto('comuna'), consentimiento: texto('consentimiento') };
+
+  if (!entorno.apiConfigurada) {
+    return { tipo: 'error', mensaje: 'El formulario no está disponible todavía. Escríbenos por WhatsApp.', errores: {}, valores };
+  }
 
   // Campo invisible para las personas: si llega con datos, lo llenó un programa.
   if (texto('sitio_web')) return { tipo: 'enviado', whatsapp: enlaceWhatsApp('Hola, GSG Inversiones.') };

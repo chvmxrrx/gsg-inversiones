@@ -9,6 +9,11 @@ export const config = { matcher: ['/admin/:path*'] };
  * mostrar la página. No decide permisos; eso lo hace la API en cada operación.
  */
 export async function proxy(peticion: NextRequest) {
+  if (!process.env.API_URL?.trim() || !process.env.WEB_CLAVE?.trim()) {
+    const destino = new URL('/ingresar?modo=preview', peticion.url);
+    return NextResponse.redirect(destino);
+  }
+
   const acceso = peticion.cookies.get(COOKIE_ACCESO)?.value;
   const renovacion = peticion.cookies.get(COOKIE_RENOVACION)?.value;
   if (acceso && segundosRestantes(acceso) > 60) return NextResponse.next();

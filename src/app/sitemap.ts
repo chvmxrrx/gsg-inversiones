@@ -3,7 +3,7 @@ import { entorno } from '@/lib/entorno';
 import { leerMapa } from '@/lib/publico';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const proyectos = await leerMapa();
+  const proyectos = entorno.apiConfigurada ? await leerMapa() : [];
   return [
     { url: entorno.sitioUrl },
     { url: `${entorno.sitioUrl}/proyectos` },

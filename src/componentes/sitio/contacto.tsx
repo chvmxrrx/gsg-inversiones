@@ -1,5 +1,6 @@
 import { leerComunas } from '@/lib/publico';
 import { enlaceWhatsApp } from '@/lib/whatsapp';
+import { entorno } from '@/lib/entorno';
 import { FormularioContacto } from './formulario-contacto';
 
 interface Props {
@@ -7,7 +8,10 @@ interface Props {
 }
 
 export async function Contacto({ proyecto }: Props) {
-  const comunas = (await leerComunas()).map(({ comuna }) => comuna).sort((a, b) => a.localeCompare(b, 'es'));
+  const apiConfigurada = entorno.apiConfigurada;
+  const comunas = apiConfigurada
+    ? (await leerComunas()).map(({ comuna }) => comuna).sort((a, b) => a.localeCompare(b, 'es'))
+    : [];
   const saludo = proyecto
     ? `Hola, GSG Inversiones. Quiero saber más de ${proyecto.nombre}, en ${proyecto.comuna}.`
     : 'Hola, GSG Inversiones. Quiero agendar una asesoría.';
@@ -24,7 +28,13 @@ export async function Contacto({ proyecto }: Props) {
           </p>
           <a className="boton boton--secundario" href={enlaceWhatsApp(saludo)} target="_blank" rel="noopener noreferrer">Escríbenos por WhatsApp</a>
         </div>
-        <FormularioContacto comunas={comunas} proyecto={proyecto} />
+        {apiConfigurada ? (
+          <FormularioContacto comunas={comunas} proyecto={proyecto} />
+        ) : (
+          <p className="formulario__estado" role="status">
+            El formulario estará disponible cuando conectemos el backend. Por ahora, puedes escribirnos por WhatsApp.
+          </p>
+        )}
       </div>
     </section>
   );

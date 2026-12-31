@@ -5,6 +5,7 @@ import { Foto } from '@/componentes/sitio/foto';
 import { ProveedorRenta } from '@/componentes/sitio/renta';
 import { Simulador } from '@/componentes/sitio/simulador';
 import { leerComunas } from '@/lib/publico';
+import { entorno } from '@/lib/entorno';
 
 const COMUNAS_EN_PORTADA = 5;
 
@@ -83,7 +84,11 @@ export default async function Portada() {
               ))}
             </ul>
           ) : (
-            <p>Pronto publicaremos nuevos proyectos. Escríbenos y te contamos qué alternativas hay hoy.</p>
+            <p>
+              {entorno.apiConfigurada
+                ? 'Pronto publicaremos nuevos proyectos. Escríbenos y te contamos qué alternativas hay hoy.'
+                : 'Vista previa: el catálogo de proyectos estará disponible cuando conectemos el backend.'}
+            </p>
           )}
         </div>
       </section>

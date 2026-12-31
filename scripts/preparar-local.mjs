@@ -16,8 +16,8 @@ const ejemplo = readFileSync('.env.example', 'utf8');
 const origen = join(BACKEND, '.env');
 if (!existsSync(origen)) {
   writeFileSync('.env.local', ejemplo);
-  console.log(`.env.local creado, pero falta completar WEB_CLAVE: no encontré ${origen}.`);
-  console.log('Debe ser la misma del backend. Si lo tienes en otra carpeta, bórralo y ejecuta con BACKEND=ruta.');
+  console.log(`.env.local creado sin API: no encontré ${origen}. El sitio funcionará en modo de vista previa.`);
+  console.log('Para conectar el backend, indica su carpeta con BACKEND=ruta y vuelve a ejecutar "npm run preparar".');
   process.exit(0);
 }
 
